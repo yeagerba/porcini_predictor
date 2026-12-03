@@ -2,8 +2,9 @@ name: Daily Mushroom Predictions Update
 
 on:
   schedule:
-    # Runs at 12:00 UTC every day (4:00 AM PST / 5:00 AM PDT)
-    - cron: '0 12 * * *' 
+    # Runs at 3:43 West Coast time every day
+    - cron: '43 3 * * *'
+      timezone: 'America/Los_Angeles'
   workflow_dispatch: 
 
 jobs:
