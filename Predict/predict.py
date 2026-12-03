@@ -106,20 +106,21 @@ def build_weather_features(startdate, enddate):
     # Bear Valley Visitor Center Lat/Lon
     LAT = 38.0396
     LON = -122.7984
-    # Dates
-    # startdate = dt.date.today() - dt.timedelta(days=84) # Grab required historical weather data
-    # enddate = dt.date.today() + dt.timedelta(days=14) # Two weeks forecast
+    # Set startdate for historical data reqd for features
+    startdate_hist = startdate - dt.timedelta(days=84)
     
     # Fetch historical and forecast weather data 
-    weather_df = fetch_open_meteo_hist_forecast(LAT, LON, startdate, enddate)
+    weather_df = fetch_open_meteo_hist_forecast(LAT, LON, startdate_hist, enddate)
 
-    if len(weather_df) < (enddate - startdate).days + 1:
+    if len(weather_df) < (enddate - startdate_hist).days + 1:
         error_string = f"""
             Weather data fetch failed.
             Data required from {startdate} to {enddate}.
             Data available from {weather_df.date.min()} to {weather_df.date.max()}
         """
         raise ValueError(error_string)
+
+    print("Building features...")
 
     # Build features
     weather_df['prcp_mm_sum_4d'] = weather_df['prcp_mm'].rolling(window=4, closed='left').sum()
@@ -144,6 +145,8 @@ def build_weather_features(startdate, enddate):
     weather_df['cos_dayofweek'] = weather_df['date'].dt.dayofweek.apply(lambda x: np.cos(2 * np.pi * x / 7))
     weather_df['sin_dayofweek'] = weather_df['date'].dt.dayofweek.apply(lambda x: np.sin(2 * np.pi * x / 7))
     # weather_df['year'] = 
+
+    # print(weather_df[['date', 'prcp_mm_sum_84d']].tail(20))
 
     return weather_df
 
@@ -195,14 +198,14 @@ def make_predictions(start_date=None, end_date=None, smoothing_window=0):
     for feature in perfect_day_features.keys():
         prediction_df[feature + '_true'] = weather_df[feature]
 
-    print(prediction_df.head())
+    # print(prediction_df.head())
 
     return prediction_df[(pd.to_datetime(prediction_df['date']) >= start_date) & (pd.to_datetime(prediction_df['date']) <= end_date)]
 
 
 # SAVE PREDICTIONS
 # ================================================
-prediction_df = make_predictions(dt.date.today(), dt.date.today() + dt.timedelta(days=14), smoothing_window=5)
+prediction_df = make_predictions(dt.date.today(), dt.date.today() + dt.timedelta(days=14), smoothing_window=3)
 print(prediction_df.head())
 print(prediction_df.columns)
 # prediction_df = make_predictions(dt.date(2023, 12, 24), dt.date(2023, 12, 24) + dt.timedelta(days=14))
