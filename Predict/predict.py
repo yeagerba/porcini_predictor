@@ -115,7 +115,7 @@ def build_weather_features(startdate, enddate):
     if len(weather_df) < (enddate - startdate_hist).days + 1:
         error_string = f"""
             Weather data fetch failed.
-            Data required from {startdate} to {enddate}.
+            Data required from {startdate_hist} to {enddate}.
             Data available from {weather_df.date.min()} to {weather_df.date.max()}
         """
         raise ValueError(error_string)
@@ -154,7 +154,7 @@ def build_weather_features(startdate, enddate):
 # ================================================
 def make_predictions(start_date=None, end_date=None, smoothing_window=0):
     start_date = pd.to_datetime(start_date)
-    max_end_date = dt.date.today() + dt.timedelta(days=15) - dt.timedelta(days=int(np.floor(smoothing_window / 2)))
+    max_end_date = dt.date.today() + dt.timedelta(days=14) - dt.timedelta(days=int(np.floor(smoothing_window / 2)))
     if end_date > max_end_date:
         print(f"***Warning: End date ({end_date}) is greater than max end date ({max_end_date}) for selected smoothing window of {smoothing_window} days. Setting end date to {max_end_date}.")
         num_days = (max_end_date - start_date.date()).days + 1
