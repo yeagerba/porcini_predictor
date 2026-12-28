@@ -10,5 +10,10 @@ Data/**
 EDA_and_model_training/**.html
 EDA_and_model_training/**.geojson
 
+# Old models
+Predict/old_models/**
+Predict/predictions.csv
+Predict/test.ipynb
+
 # macOS junk
 .DS_Store
