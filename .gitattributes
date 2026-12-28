@@ -4,3 +4,4 @@ webapp_streamlit/images/* linguist-vendored
 
 # Ignore old model files
 Predict/old_models/*
+Predict/*.json
