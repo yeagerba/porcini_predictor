@@ -1,3 +1,6 @@
 # Ignore images and visualizations in git attributes
 webapp_streamlit/visualizations/* linguist-generated
 webapp_streamlit/images/* linguist-vendored
+
+# Ignore old model files
+Predict/old_models/*
